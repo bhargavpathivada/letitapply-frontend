@@ -3,7 +3,7 @@ export type PlanType = (typeof PLANS)[number];
 
 export const PLAN_PRICES: Record<PlanType, number> = {
   diy: 199,
-  done_for_you: 240,
+  done_for_you: 249,
 };
 
 export const PLAN_LABELS: Record<PlanType, string> = {
