@@ -7,10 +7,15 @@ export async function ensureAdminSeeded() {
   const password = process.env.ADMIN_PASSWORD;
   if (!email || !password) return;
 
+  const normalizedEmail = email.toLowerCase().trim();
   await connectDB();
-  const existing = await Admin.findOne({ email });
+  const existing = await Admin.findOne({ email: normalizedEmail });
   if (existing) return;
 
   const passwordHash = await bcrypt.hash(password, 12);
-  await Admin.create({ email, passwordHash, name: "LetItApply Admin" });
+  await Admin.create({
+    email: normalizedEmail,
+    passwordHash,
+    name: "LetItApply Admin",
+  });
 }

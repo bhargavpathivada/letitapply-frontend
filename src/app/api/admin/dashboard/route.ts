@@ -2,10 +2,8 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import { Transaction, User } from "@/lib/models";
 import { getAdminSession } from "@/lib/admin-auth";
-import { ensureAdminSeeded } from "@/lib/seed-admin";
 
 export async function GET() {
-  await ensureAdminSeeded();
   const admin = await getAdminSession();
   if (!admin) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

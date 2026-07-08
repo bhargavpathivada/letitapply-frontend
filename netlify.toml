@@ -1,7 +1,12 @@
 [build]
   command = "npm run build"
-  # Leave publish unset — @netlify/plugin-nextjs sets this automatically.
-  # Do NOT set publish = ".next" in the Netlify UI.
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
+
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = ["mongoose", "sharp", "bcryptjs"]
+
+[functions."*"]
+  timeout = 26

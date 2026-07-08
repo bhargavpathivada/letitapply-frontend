@@ -39,6 +39,21 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: true, email: admin.email });
   } catch (error) {
     console.error("Admin login error:", error);
+    const message =
+      error instanceof Error ? error.message : "Unknown error";
+    if (
+      message.includes("MONGODB_URI") ||
+      message.includes("whitelist") ||
+      message.includes("Could not connect")
+    ) {
+      return NextResponse.json(
+        {
+          error:
+            "Database connection failed. Allow 0.0.0.0/0 in MongoDB Atlas Network Access.",
+        },
+        { status: 503 }
+      );
+    }
     return NextResponse.json({ error: "Login failed" }, { status: 500 });
   }
 }
